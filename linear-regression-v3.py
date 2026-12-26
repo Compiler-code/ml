@@ -1,8 +1,8 @@
 import pandas as pd
 import tensorflow as tf
 
-data = pd.read_csv("/content/sample_data/california_housing_train.csv")
-test_data = pd.read_csv("/content/sample_data/california_housing_test.csv")
+data = pd.read_csv("/data/california_housing_train.csv")
+test_data = pd.read_csv("/data/california_housing_test.csv")
 
 x_raw = data[[
     "population",
@@ -11,11 +11,10 @@ x_raw = data[[
 ]]
 x_norm = (x_raw - x_raw.mean()) / x_raw.std()
 
-# Convert to constant first, then use tf.cast to change the data type safely
 x = tf.cast(tf.constant(x_norm.values), tf.float32)
 y = tf.cast(tf.constant(tf.reshape(data['median_house_value'].values, (-1, 1))), tf.float32)
 
-# Initialize weights and bias with float32
+
 weights = tf.Variable(tf.zeros([3,1], dtype=tf.float32))
 bias = tf.Variable(0.0, dtype=tf.float32)
 learning_rate = 0.1
@@ -31,7 +30,7 @@ for epoch in range(1000):
   bias.assign_sub(learning_rate * gradient[1])
 
   if epoch % 100 == 0:
-    # Using f-strings to format the numpy outputs correctly
+    # Using f-strings to format the Numpy outputs correctly
     print(f"MSE: {MSE.numpy():.2f}, weights: {weights.numpy().flatten()}, bias: {bias.numpy():.2f}")
 
 # Testing
